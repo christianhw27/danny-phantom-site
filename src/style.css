@@ -451,6 +451,13 @@ textarea:disabled {
   }
 }
 
+.cutout-char:active {
+  transform: scale(1.14) rotate(0deg) translateY(-2px) !important;
+  box-shadow: 6px 6px 0 var(--p5-yellow);
+  z-index: 15;
+  position: relative;
+}
+
 .cutout-black {
   background: #09090B;
   color: #ffffff;
@@ -617,8 +624,15 @@ textarea:disabled {
 }
 
 .p5-cmd-item:active {
-  transform: skewX(-10deg) scale(0.97);
-  transition-duration: 110ms;
+  transform: skewX(-10deg) translate3d(6px, 0, 0) scale(0.97);
+  transition-duration: 95ms;
+  background-color: var(--p5-ink);
+  color: #ffffff;
+  border-color: var(--p5-yellow);
+}
+
+.p5-cmd-item:active .p5-cmd-arrow {
+  transform: translate3d(6px, 0, 0);
 }
 
 .p5-cmd-item > span {

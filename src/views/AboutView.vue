@@ -760,12 +760,12 @@ onUnmounted(() => {
                   <!-- Thick black diagonal connector bars placed strictly in z-0 BEHIND bubbles -->
                   <div
                     v-if="msg.sender === 'danny'"
-                    class="hidden sm:block absolute -top-6 left-10 right-20 h-3 bg-[#09090B] rotate-[4.5deg] pointer-events-none z-0"
+                    class="block absolute -top-5 sm:-top-6 left-7 sm:left-10 right-10 sm:right-20 h-2.5 sm:h-3 bg-[#09090B] rotate-[5deg] sm:rotate-[4.5deg] pointer-events-none z-0"
                     aria-hidden="true"
                   ></div>
                   <div
                     v-if="msg.sender === 'danny' && i < chatMessages.length - 1"
-                    class="hidden sm:block absolute -bottom-6 left-10 right-20 h-3 bg-[#09090B] -rotate-[4.5deg] pointer-events-none z-0"
+                    class="block absolute -bottom-5 sm:-bottom-6 left-7 sm:left-10 right-10 sm:right-20 h-2.5 sm:h-3 bg-[#09090B] -rotate-[5deg] sm:-rotate-[4.5deg] pointer-events-none z-0"
                     aria-hidden="true"
                   ></div>
 

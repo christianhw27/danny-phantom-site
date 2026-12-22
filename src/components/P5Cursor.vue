@@ -20,9 +20,13 @@ const onMove = (e: PointerEvent) => {
 };
 
 const onDown = (e: PointerEvent) => {
-  if (e.pointerType !== 'mouse') return;
-  pressed.value = true;
-  spawnParticles(e.clientX, e.clientY);
+  if (e.pointerType === 'mouse') {
+    pressed.value = true;
+    spawnParticles(e.clientX, e.clientY, 8);
+  } else {
+    // Crisp, lightweight tap spark burst on mobile/touch
+    spawnParticles(e.clientX, e.clientY, 6);
+  }
 };
 
 const onUp = () => {
@@ -33,13 +37,12 @@ const onLeave = () => {
   visible.value = false;
 };
 
-function spawnParticles(cx: number, cy: number) {
-  const count = 8;
+function spawnParticles(cx: number, cy: number, count = 8) {
   for (let i = 0; i < count; i++) {
     const el = document.createElement('span');
     el.className = 'p5-click-particle';
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-    const dist = 34 + Math.random() * 44;
+    const dist = 28 + Math.random() * 38;
     const dx = Math.cos(angle) * dist;
     const dy = Math.sin(angle) * dist;
     el.style.left = `${cx}px`;
@@ -53,14 +56,18 @@ function spawnParticles(cx: number, cy: number) {
 }
 
 onMounted(() => {
-  const isFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!isFine || reduce) return;
+  if (reduce) return;
+
+  // Enable tap/click particle bursts on ALL devices (desktop & mobile)
+  window.addEventListener('pointerdown', onDown, { passive: true });
+
+  const isFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!isFine) return;
 
   enabled.value = true;
   document.documentElement.classList.add('p5-has-cursor');
   window.addEventListener('pointermove', onMove, { passive: true });
-  window.addEventListener('pointerdown', onDown, { passive: true });
   window.addEventListener('pointerup', onUp, { passive: true });
   document.addEventListener('mouseleave', onLeave);
 });

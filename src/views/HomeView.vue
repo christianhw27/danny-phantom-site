@@ -121,7 +121,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative overflow-x-hidden">
+  <div class="relative overflow-x-clip">
     <!-- SECTION 1: FULL-BLEED PERSONA 5 HERO ("WHO IS DANNY?") -->
     <section class="relative bg-[#09090B] text-[#F7F4EF] overflow-hidden min-h-[calc(100vh-5rem)] flex items-center">
       <!-- Diagonal crimson backdrop cut + bold kinetic stripes + rotating starburst -->
@@ -174,7 +174,7 @@ onUnmounted(() => {
             </span>
           </div>
 
-          <h1 class="p5-enter-left font-display uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl md:text-7xl xl:text-[5.2rem] space-y-2" style="animation-delay: 80ms;">
+          <h1 class="p5-enter-left font-display uppercase leading-[0.95] tracking-tight text-[2.55rem] sm:text-6xl md:text-7xl xl:text-[5.2rem] space-y-2" style="animation-delay: 80ms;">
             <span class="block">
               <P5CutoutText text="DANNY" :palette="['white', 'black', 'red', 'yellow', 'white']" />
             </span>
@@ -243,7 +243,7 @@ onUnmounted(() => {
         <!-- Right column: Dramatic P5 3D-Tilt Portrait Cutout -->
         <div class="lg:col-span-5 relative flex justify-center lg:justify-end pt-4 lg:pt-0">
           <!-- Outer wrapper handles entrance slam so 3D tilt never fights the animation -->
-          <div class="p5-enter-portrait relative w-full max-w-[350px] md:max-w-[395px]" style="animation-delay: 140ms;">
+          <div class="p5-enter-portrait relative w-full max-w-[295px] sm:max-w-[350px] md:max-w-[395px] mx-auto" style="animation-delay: 140ms;">
             <div
               class="p5-tilt-card group relative w-full"
               :style="{ transform: tiltStyle }"
@@ -321,7 +321,7 @@ onUnmounted(() => {
                 height="128"
                 alt=""
                 aria-hidden="true"
-                class="p5-dagger-throw hidden sm:block absolute -top-12 -left-11 w-24 md:w-28 h-auto drop-shadow-[5px_5px_0px_#09090B] pointer-events-none z-20"
+                class="p5-dagger-throw block absolute -top-7 -left-5 sm:-top-12 sm:-left-11 w-16 sm:w-24 md:w-28 h-auto drop-shadow-[4px_4px_0px_#09090B] pointer-events-none z-20"
               />
             </div>
           </div>

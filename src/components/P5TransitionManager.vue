@@ -163,9 +163,9 @@ onUnmounted(() => {
     <!-- Floating badge showing active transition name (briefly) -->
     <div
       v-if="activeId"
-      class="fixed top-4 right-4 z-[9990] pointer-events-none bg-[#09090B] text-[#FFD400] border-2 border-white px-3 py-1 transform -skew-x-12 font-mono-code text-[11px] font-bold uppercase shadow-[4px_4px_0_#E60012]"
+      class="fixed top-3 right-3 sm:top-4 sm:right-4 z-[9990] pointer-events-none max-w-[calc(100vw-1.5rem)] bg-[#09090B] text-[#FFD400] border-2 border-white px-2.5 sm:px-3 py-1 transform -skew-x-12 font-mono-code text-[10px] sm:text-[11px] font-bold uppercase shadow-[4px_4px_0_#E60012]"
     >
-      <span class="block transform skew-x-12">{{ activeName }} · {{ routeLabel }}</span>
+      <span class="block transform skew-x-12 truncate">{{ activeName }} · {{ routeLabel }}</span>
     </div>
 
     <!-- T1: TAKE YOUR TIME -->
@@ -700,7 +700,7 @@ onUnmounted(() => {
   position: relative;
   z-index: 2;
   font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
-  font-size: clamp(3.2rem, 9.5vw, 7.2rem);
+  font-size: clamp(2.2rem, 10.5vw, 7.2rem);
   line-height: 0.95;
   letter-spacing: 0.05em;
   text-transform: uppercase;
