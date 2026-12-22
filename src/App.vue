@@ -6,6 +6,7 @@ import Footer from '@/components/Footer.vue';
 import P5LoadingScreen from '@/components/P5LoadingScreen.vue';
 import P5Cursor from '@/components/P5Cursor.vue';
 import P5TransitionManager from '@/components/P5TransitionManager.vue';
+import P5ContextMenu from '@/components/P5ContextMenu.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -25,6 +26,7 @@ function getRouteSlashLabel(path: string): string {
   if (path.startsWith('/category')) return 'CATEGORY';
   if (path.startsWith('/gallery/')) return 'CASE FILE';
   if (path.startsWith('/gallery')) return 'EVIDENCE ROOM';
+  if (path.startsWith('/projects')) return 'OPERATIONS';
   if (path.startsWith('/contact')) return 'CALLING CARD';
   if (path.startsWith('/admin')) return 'HIDEOUT';
   return "DANNY'S PALACE";
@@ -65,6 +67,9 @@ onUnmounted(() => {
 
     <!-- 6-Template Random Anti-Repeat Persona 5 Route Transitions -->
     <P5TransitionManager ref="transitionRef" />
+
+    <!-- Persona 5 Battle Command Right-Click Context Menu -->
+    <P5ContextMenu v-if="!isAdminRoute" />
 
     <Navbar v-if="!isAdminRoute" />
 
