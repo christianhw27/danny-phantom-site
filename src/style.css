@@ -1,0 +1,830 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-p5-red: #E60012;
+  --color-p5-red-dark: #B0000E;
+  --color-p5-black: #09090B;
+  --color-p5-paper: #F7F4EF;
+  --font-optima: 'Optima', sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Black', sans-serif;
+  --font-mono-code: 'IBM Plex Mono', monospace;
+}
+
+:root {
+  --p5-ink: #09090B;
+  --p5-paper: #F7F4EF;
+  --p5-red: #E60012;
+  --p5-red-dark: #B0000E;
+  --p5-yellow: #FFD400;
+  --p5-muted-light: #4A4A52;
+  --p5-muted-dark: #B8B8C2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-p5-pop: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --p5-ease: var(--ease-out);
+  --p5-snap: var(--ease-out);
+}
+
+@font-face {
+  font-family: 'Optima';
+  src: url('/fonts/optima.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  font-family: 'Optima', sans-serif;
+  background-color: var(--p5-paper);
+  color: var(--p5-ink);
+  overflow-x: clip;
+}
+
+/* Base interaction affordances (R-39 & R-32) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--p5-red);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #ffffff;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-mono-code {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Persona 5 Comic Halftone Surface (used sparingly for identity motif) */
+.p5-halftone-dark {
+  background-image: radial-gradient(rgba(230, 0, 18, 0.22) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.p5-halftone-light {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.1) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+.p5-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 6px,
+    transparent 6px,
+    transparent 16px
+  );
+}
+
+/* Sharp P5 ink-offset card shadows */
+.p5-shadow-red {
+  box-shadow: 8px 8px 0px 0px var(--p5-red);
+}
+
+.p5-shadow-black {
+  box-shadow: 8px 8px 0px 0px var(--p5-ink);
+}
+
+.p5-shadow-white {
+  box-shadow: 6px 6px 0px 0px #ffffff;
+}
+
+/* One-shot hero choreography (settles calmly after entrance) */
+@keyframes p5-slam-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-48px) skewX(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(-6deg);
+  }
+}
+
+@keyframes p5-slam-left-straight {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px) skewX(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0deg);
+  }
+}
+
+@keyframes p5-slam-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(64px, -22px, 0) scale(1.16) rotate(8deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(-8px, 4px, 0) scale(0.97) rotate(-2deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(3px, -2px, 0) scale(1.015) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes p5-slam-up {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.p5-enter-left {
+  animation: p5-slam-left 0.65s var(--p5-snap) both;
+}
+
+.p5-enter-copy {
+  animation: p5-slam-left-straight 0.6s var(--p5-snap) both;
+}
+
+.p5-enter-portrait {
+  animation: p5-slam-right 0.62s var(--ease-p5-pop) both;
+  will-change: transform, opacity;
+}
+
+.p5-enter-up {
+  animation: p5-slam-up 0.55s var(--p5-snap) both;
+}
+
+/* Scroll reveal directive */
+[data-p5-reveal] {
+  opacity: 0;
+  transform: translateY(26px) skewX(-2deg);
+  transition: opacity 0.55s var(--p5-ease), transform 0.6s var(--p5-ease);
+}
+
+[data-p5-reveal='left'] {
+  transform: translateX(-34px) skewX(-4deg);
+}
+
+[data-p5-reveal='right'] {
+  transform: translateX(34px) skewX(4deg);
+}
+
+[data-p5-reveal].is-revealed {
+  opacity: 1;
+  transform: translate(0, 0) skewX(0deg);
+}
+
+/* Persona 5 3-Blade Flash Slash Route Transition (reflow + CSS transition) */
+.p5-slash-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.p5-slash-transition.is-active {
+  display: flex;
+}
+
+.p5-slash-blade {
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  transform: rotate(-18deg) translate3d(-115%, 0, 0);
+  transition: transform 0.32s var(--ease-in-out);
+  will-change: transform;
+}
+
+.p5-blade-black {
+  background: var(--p5-ink);
+  z-index: 1;
+}
+
+.p5-blade-red {
+  background: var(--p5-red);
+  z-index: 2;
+  transition-delay: 0.05s;
+}
+
+.p5-blade-white {
+  background: #ffffff;
+  z-index: 3;
+  height: 24px;
+  top: 49%;
+  transform: rotate(-18deg) translate3d(-125%, 0, 0);
+  transition-duration: 0.28s;
+  transition-delay: 0.07s;
+}
+
+.p5-slash-title {
+  position: relative;
+  z-index: 4;
+  opacity: 0;
+  transform: skewX(-12deg) translate3d(-32px, 0, 0) scale(0.94);
+  background: var(--p5-yellow);
+  color: #09090B;
+  border: 4px solid #09090B;
+  padding: 0.45rem 1.8rem;
+  font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 10px 10px 0px 0px #09090B;
+  transition: opacity 0.22s var(--ease-out) 0.06s, transform 0.26s var(--ease-p5-pop) 0.06s;
+}
+
+.p5-slash-title > span {
+  display: block;
+  transform: skewX(12deg);
+}
+
+.p5-slash-transition.is-wipe-in .p5-slash-blade {
+  transform: rotate(-18deg) translate3d(0%, 0, 0);
+}
+
+.p5-slash-transition.is-wipe-in .p5-slash-title {
+  opacity: 1;
+  transform: skewX(-12deg) translate3d(0, 0, 0) scale(1);
+}
+
+.p5-slash-transition.is-wipe-out .p5-slash-blade {
+  transform: rotate(-18deg) translate3d(115%, 0, 0);
+}
+
+.p5-slash-transition.is-wipe-out .p5-slash-title {
+  opacity: 0;
+  transform: skewX(-12deg) translate3d(48px, 0, 0) scale(0.95);
+  transition-delay: 0s;
+}
+
+/* =========================================
+   KINETIC PERSONA 5 HERO & PAGE BACKGROUNDS
+   ========================================= */
+@keyframes p5-move-stripes {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(136px, 136px, 0);
+  }
+}
+
+@keyframes p5-spin-slow {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.p5-kinetic-stripes {
+  position: absolute;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 48px,
+    rgba(230, 0, 18, 0.18) 48px,
+    rgba(230, 0, 18, 0.18) 96px
+  );
+  animation: p5-move-stripes 10s linear infinite;
+  will-change: transform;
+}
+
+.p5-kinetic-stripes-on-red {
+  position: absolute;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 52px,
+    rgba(9, 9, 11, 0.22) 52px,
+    rgba(9, 9, 11, 0.22) 104px
+  );
+  animation: p5-move-stripes 12s linear infinite reverse;
+  will-change: transform;
+}
+
+.p5-kinetic-stripes-light {
+  position: absolute;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 56px,
+    rgba(9, 9, 11, 0.06) 56px,
+    rgba(9, 9, 11, 0.06) 112px
+  );
+  animation: p5-move-stripes 14s linear infinite;
+  will-change: transform;
+}
+
+.p5-hero-star-spin {
+  animation: p5-spin-slow 24s linear infinite;
+  will-change: transform;
+}
+
+/* Distinct page-level Persona 5 backgrounds (so transitions feel like warping rooms) */
+.p5-bg-dossier {
+  background-color: #f3efe6;
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.p5-bg-mementos-red {
+  background-color: #e60012;
+  background-image: radial-gradient(rgba(9, 9, 11, 0.25) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.p5-bg-evidence {
+  background-color: #15151a;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.p5-bg-velvet {
+  background-color: #0b1633;
+  background-image:
+    radial-gradient(rgba(255, 212, 0, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%);
+  background-position: 0 0, 24px 0, 24px 0, 0 0, 0 0;
+  background-size: 36px 36px, 48px 48px, 48px 48px, 48px 48px, 48px 48px;
+}
+
+.p5-kinetic-stripes-on-yellow {
+  position: absolute;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 48px,
+    rgba(9, 9, 11, 0.12) 48px,
+    rgba(9, 9, 11, 0.12) 96px
+  );
+  animation: p5-move-stripes 13s linear infinite;
+  will-change: transform;
+}
+
+/* =========================================
+   RANSOM-NOTE CUTOUT TYPOGRAPHY
+   ========================================= */
+.cutout-char {
+  display: inline-block;
+  padding: 0.04em 0.14em;
+  margin: 0.04em;
+  font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
+  text-transform: uppercase;
+  line-height: 0.96;
+  border: 3px solid #09090B;
+  box-shadow: 5px 5px 0 #09090B;
+  transition: transform 0.18s var(--ease-p5-pop), box-shadow 0.18s var(--ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cutout-char:hover {
+    transform: scale(1.22) rotate(0deg) translateY(-4px) !important;
+    box-shadow: 8px 8px 0 var(--p5-yellow);
+    z-index: 15;
+    position: relative;
+  }
+}
+
+.cutout-black {
+  background: #09090B;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.cutout-white {
+  background: #ffffff;
+  color: #09090B;
+}
+
+.cutout-red {
+  background: var(--p5-red);
+  color: #ffffff;
+}
+
+.cutout-yellow {
+  background: var(--p5-yellow);
+  color: #09090B;
+}
+
+/* =========================================
+   CUSTOM P5 DIAMOND CURSOR & PARTICLES
+   ========================================= */
+@media (hover: hover) and (pointer: fine) {
+  html.p5-has-cursor,
+  html.p5-has-cursor a,
+  html.p5-has-cursor button,
+  html.p5-has-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+.p5-diamond-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 3px solid #09090B;
+  background: var(--p5-red);
+  box-shadow: 0 0 0 2px #ffffff, 3px 3px 0 #09090B;
+  transition: width 150ms var(--ease-p5-pop), height 150ms var(--ease-p5-pop),
+    background-color 140ms ease, transform 110ms var(--ease-p5-pop), opacity 140ms ease;
+  will-change: transform, left, top;
+}
+
+.p5-diamond-cursor.is-visible {
+  opacity: 1;
+}
+
+.p5-diamond-cursor.is-hovered {
+  width: 32px;
+  height: 32px;
+  background: var(--p5-yellow);
+  transform: translate(-50%, -50%) rotate(135deg) scale(1.08);
+}
+
+.p5-diamond-cursor.is-pressed {
+  transform: translate(-50%, -50%) rotate(225deg) scale(0.84);
+}
+
+.p5-click-particle {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #09090B;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%) rotate(45deg);
+  animation: p5-particle-burst 0.5s var(--ease-out) forwards;
+}
+
+@keyframes p5-particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(220deg);
+  }
+}
+
+/* =========================================
+   P5 NAV & BUTTON SNAP HOVERS
+   ========================================= */
+.p5-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 1.05rem;
+  font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  z-index: 1;
+  transition: transform 180ms var(--ease-p5-pop), color 140ms ease;
+}
+
+.p5-nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 2px -4px;
+  background: #ffffff;
+  border: 3px solid #09090B;
+  box-shadow: 4px 4px 0 #E60012;
+  transform: skewX(-12deg) rotate(-2deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-p5-pop);
+  z-index: -1;
+}
+
+.p5-nav-link.is-active {
+  color: #09090B;
+  transform: skewX(-6deg) rotate(-2deg) scale(1.06);
+}
+
+.p5-nav-link.is-active::before {
+  background: var(--p5-yellow);
+  transform: skewX(-12deg) rotate(-2deg) scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .p5-nav-link:hover {
+    color: #09090B;
+    transform: skewX(-6deg) rotate(-3deg) scale(1.1);
+  }
+
+  .p5-nav-link:hover::before {
+    transform: skewX(-12deg) rotate(-2deg) scaleX(1);
+  }
+}
+
+.p5-tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 140ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  will-change: transform;
+}
+
+/* P5 Battle Command Menu item (exact GPU props, pointer-gated hover, snappy press) */
+.p5-cmd-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  transform: skewX(-10deg);
+  transition: transform 180ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.p5-cmd-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--p5-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-out);
+  z-index: 0;
+}
+
+.p5-cmd-item:active {
+  transform: skewX(-10deg) scale(0.97);
+  transition-duration: 110ms;
+}
+
+.p5-cmd-item > span {
+  position: relative;
+  z-index: 1;
+  transform: skewX(10deg);
+}
+
+.p5-cmd-arrow {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .p5-cmd-item:hover {
+    transform: skewX(-10deg) translate3d(12px, 0, 0);
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .p5-cmd-item:hover::before {
+    transform: scaleX(1);
+  }
+
+  .p5-cmd-item:hover .p5-cmd-arrow {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+.p5-cmd-item:focus-visible {
+  transform: skewX(-10deg) translate3d(10px, 0, 0);
+}
+
+/* Hide scrollbars cleanly */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slideshow transition for Memories frame */
+.p5-slide-enter-active,
+.p5-slide-leave-active {
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.p5-slide-enter-from {
+  opacity: 0;
+  transform: translate3d(16px, 0, 0) scale(1.03);
+}
+.p5-slide-leave-to {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0) scale(0.97);
+}
+
+/* Page & internal menu/tab transitions (GPU transform + opacity only) */
+.p5-page-enter-active {
+  transition: opacity 0.3s var(--ease-out), transform 0.34s var(--ease-p5-pop);
+}
+.p5-page-leave-active {
+  transition: opacity 0.16s var(--ease-out), transform 0.18s var(--ease-out);
+}
+.p5-page-enter-from {
+  opacity: 0;
+  transform: translate3d(24px, 12px, 0) skewX(-3deg) scale(0.985);
+}
+.p5-page-leave-to {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0) skewX(2deg) scale(0.99);
+}
+
+.p5-tab-enter-active {
+  transition: opacity 0.24s var(--ease-out), transform 0.28s var(--ease-p5-pop);
+}
+.p5-tab-leave-active {
+  transition: opacity 0.14s var(--ease-out), transform 0.14s var(--ease-out);
+}
+.p5-tab-enter-from {
+  opacity: 0;
+  transform: translate3d(20px, 0, 0) skewX(-4deg);
+}
+.p5-tab-leave-to {
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0) skewX(3deg);
+}
+
+.p5-toast-enter-active {
+  transition: opacity 0.22s var(--ease-out), transform 0.28s var(--ease-p5-pop);
+}
+.p5-toast-leave-active {
+  transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.p5-toast-enter-from {
+  opacity: 0;
+  transform: translate3d(24px, 12px, 0) skewX(-8deg) scale(0.95);
+}
+.p5-toast-leave-to {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0) skewX(-6deg);
+}
+
+/* Animated diagonal striped stat bar fill (Persona 5 style) */
+.p5-stat-track {
+  width: 100%;
+  height: 18px;
+  background: #1c1c22;
+  border: 2px solid #ffffff;
+  transform: skewX(-14deg);
+  overflow: hidden;
+}
+
+.p5-stat-striped {
+  height: 100%;
+  transform-origin: left center;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e60012,
+    #e60012 10px,
+    #ff3344 10px,
+    #ff3344 20px
+  );
+  background-size: 28px 28px;
+  animation: p5-stripe-flow 1.4s linear infinite;
+  transition: transform 0.75s var(--ease-out);
+}
+
+.p5-stat-striped.is-yellow {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffd400,
+    #ffd400 10px,
+    #ffe866 10px,
+    #ffe866 20px
+  );
+  background-size: 28px 28px;
+}
+
+@keyframes p5-stripe-flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+/* Stat bar fill transition */
+.p5-stat-fill {
+  transform-origin: left center;
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* Reduced motion: gentler opacity-only transitions instead of movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .p5-enter-left,
+  .p5-enter-copy,
+  .p5-enter-portrait,
+  .p5-enter-up {
+    animation: p5-gentle-fade 200ms ease both !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .p5-slash-transition,
+  .p5-diamond-cursor {
+    display: none !important;
+  }
+
+  .p5-kinetic-stripes,
+  .p5-kinetic-stripes-on-red,
+  .p5-kinetic-stripes-light,
+  .p5-hero-star-spin {
+    animation: none !important;
+  }
+
+  [data-p5-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 200ms ease !important;
+  }
+
+  .p5-cmd-item,
+  .p5-cmd-item::before,
+  .p5-cmd-arrow,
+  .p5-slide-enter-active,
+  .p5-slide-leave-active {
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease !important;
+  }
+
+  .p5-cmd-item:hover,
+  .p5-cmd-item:active,
+  .p5-cmd-item:focus-visible {
+    transform: skewX(-10deg) !important;
+  }
+}
+
+@keyframes p5-gentle-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
