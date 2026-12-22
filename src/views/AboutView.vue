@@ -744,10 +744,10 @@ onUnmounted(() => {
             </div>
 
             <!-- 2-Way Messages with Diagonal Black Connectors -->
-            <div class="relative z-10 space-y-4">
+            <div class="relative z-10 space-y-6 pb-1">
               <!-- Vertical black spine running down the left side behind avatars -->
               <div
-                class="absolute top-4 bottom-4 left-[22px] w-3 bg-[#09090B] -skew-x-2 pointer-events-none z-0"
+                class="absolute top-6 bottom-6 left-[20px] w-3 bg-[#09090B] -skew-x-2 pointer-events-none z-0"
                 aria-hidden="true"
               ></div>
 
@@ -755,33 +755,33 @@ onUnmounted(() => {
                 <div
                   v-for="(msg, i) in chatMessages"
                   :key="msg.id"
-                  class="relative z-10"
+                  class="relative"
                 >
-                  <!-- Thick black diagonal connector bar linking left <-> right reply -->
+                  <!-- Thick black diagonal connector bars placed strictly in z-0 BEHIND bubbles -->
                   <div
                     v-if="msg.sender === 'danny'"
-                    class="hidden sm:block absolute -top-5 left-7 right-16 h-2.5 bg-[#09090B] rotate-[5deg] pointer-events-none z-0"
+                    class="hidden sm:block absolute -top-6 left-10 right-20 h-3 bg-[#09090B] rotate-[4.5deg] pointer-events-none z-0"
                     aria-hidden="true"
                   ></div>
                   <div
                     v-if="msg.sender === 'danny' && i < chatMessages.length - 1"
-                    class="hidden sm:block absolute -bottom-5 left-7 right-16 h-2.5 bg-[#09090B] -rotate-[5deg] pointer-events-none z-0"
+                    class="hidden sm:block absolute -bottom-6 left-10 right-20 h-3 bg-[#09090B] -rotate-[4.5deg] pointer-events-none z-0"
                     aria-hidden="true"
                   ></div>
 
                   <!-- LEFT: Incoming Question (Black bubble, white border, avatar on left) -->
                   <div
                     v-if="msg.sender === 'visitor'"
-                    class="relative z-10 flex items-start gap-2.5 max-w-[92%] sm:max-w-[88%]"
+                    class="relative z-20 flex items-start gap-3 max-w-[92%] sm:max-w-[88%]"
                   >
                     <!-- Small tilted avatar -->
-                    <div class="shrink-0 w-11 h-11 bg-[#FFD400] text-[#09090B] border-[3px] border-white shadow-[0_0_0_3px_#09090B] flex items-center justify-center transform -rotate-6 -skew-x-3 mt-2">
+                    <div class="shrink-0 w-11 h-11 bg-[#FFD400] text-[#09090B] border-[3px] border-white shadow-[0_0_0_3px_#09090B] flex items-center justify-center transform -rotate-6 -skew-x-3 mt-2 relative z-20">
                       <span class="font-display text-lg transform skew-x-3">{{ msg.avatar }}</span>
                     </div>
 
-                    <div class="relative flex-1 pt-2.5">
+                    <div class="relative flex-1 pt-3">
                       <!-- White tilted tag top-left -->
-                      <span class="absolute -top-0.5 left-2 z-20 bg-white text-[#09090B] border-2 border-[#09090B] px-2 py-0.5 font-mono-code text-[10px] font-bold uppercase tracking-wider transform -skew-x-12 shadow-[2px_2px_0_#09090B]">
+                      <span class="absolute top-0 left-3 z-30 bg-white text-[#09090B] border-2 border-[#09090B] px-2 py-0.5 font-mono-code text-[10px] font-bold uppercase tracking-wider transform -skew-x-12 shadow-[2px_2px_0_#09090B]">
                         <span class="block transform skew-x-12">{{ msg.label }}</span>
                       </span>
 
@@ -790,12 +790,9 @@ onUnmounted(() => {
                         <polygon points="18,0 1,9 18,19" fill="#09090B" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter" />
                       </svg>
 
-                      <!-- Slanted black bubble -->
-                      <div
-                        class="relative bg-[#09090B] text-white border-[3px] border-white px-4 pt-3.5 pb-2.5 shadow-[4px_4px_0_#09090B]"
-                        style="clip-path: polygon(0 4%, 100% 0%, 96% 100%, 1% 95%);"
-                      >
-                        <p class="font-sans font-bold text-xs sm:text-sm leading-snug">
+                      <!-- Clean slanted black bubble (full crisp border, zero clipping) -->
+                      <div class="relative z-10 bg-[#09090B] text-white border-[3px] border-white px-4 pt-3.5 pb-2.5 shadow-[5px_5px_0_#09090B] transform -skew-x-6">
+                        <p class="font-sans font-bold text-xs sm:text-sm leading-snug transform skew-x-6">
                           {{ msg.text }}
                         </p>
                       </div>
@@ -805,10 +802,10 @@ onUnmounted(() => {
                   <!-- RIGHT: Reply Bubble (White bubble, black border, black tag top-right, tail right) -->
                   <div
                     v-else
-                    class="relative z-10 ml-auto max-w-[88%] sm:max-w-[78%] pt-3 pr-2"
+                    class="relative z-20 ml-auto max-w-[88%] sm:max-w-[78%] pt-3 pr-2"
                   >
                     <!-- Black tilted tag top-right -->
-                    <span class="absolute top-0 right-4 z-20 bg-[#09090B] text-white border-2 border-white px-2.5 py-0.5 font-mono-code text-[10px] font-bold uppercase tracking-wider transform -skew-x-12 shadow-[2px_2px_0_#09090B]">
+                    <span class="absolute top-0 right-4 z-30 bg-[#09090B] text-white border-2 border-white px-2.5 py-0.5 font-mono-code text-[10px] font-bold uppercase tracking-wider transform -skew-x-12 shadow-[2px_2px_0_#09090B]">
                       <span class="block transform skew-x-12">{{ profile.codename || 'CEHAA' }}</span>
                     </span>
 
@@ -818,9 +815,7 @@ onUnmounted(() => {
                     </svg>
 
                     <!-- Slanted white reply bubble -->
-                    <div
-                      class="relative bg-white text-[#09090B] border-[3px] border-[#09090B] px-4 pt-3.5 pb-2.5 shadow-[5px_5px_0_#09090B] transform -skew-x-3"
-                    >
+                    <div class="relative z-10 bg-white text-[#09090B] border-[3px] border-[#09090B] px-4 pt-3.5 pb-2.5 shadow-[5px_5px_0_#09090B] transform -skew-x-3">
                       <p class="font-sans font-extrabold text-xs sm:text-sm leading-snug transform skew-x-3">
                         {{ msg.text }}
                       </p>
